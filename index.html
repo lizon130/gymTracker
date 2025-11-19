@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexusFit - Gym Workout Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#00f5ff",
+                        secondary: "#7e22ce",
+                        dark: "#0f172a",
+                        card: "#1e293b",
+                    },
+                    fontFamily: {
+                        orbitron: ["Orbitron", "sans-serif"],
+                        exo: ["Exo 2", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+        .exercise-card {
+            transition: all 0.3s ease;
+        }
+        .exercise-card:hover {
+            transform: translateY(-2px);
+        }
+        .muscle-group.active {
+            background: linear-gradient(135deg, #00f5ff, #7e22ce);
+            color: white;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #00f5ff, #7e22ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-dark text-white font-exo">
+    <!-- Header -->
+    <header class="bg-dark border-b border-gray-800 sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
+                    <i class="fas fa-dumbbell text-white"></i>
+                </div>
+                <h1 class="text-2xl font-bold font-orbitron">Nexus<span class="text-primary">Fit</span></h1>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button class="bg-primary text-dark px-4 py-2 rounded-lg font-semibold hover:bg-opacity-80 transition">
+                    <i class="fas fa-robot mr-2"></i>AI Assistant
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold font-orbitron mb-4">
+                <span class="gradient-text">SMART GYM TRACKER</span>
+            </h1>
+            <p class="text-gray-400 text-xl max-w-2xl mx-auto">
+                Track your 4-day weekly workout routine with 12 exercises per day
+            </p>
+        </div>
+
+        <!-- 4-Day Weekly Workout Routine Section -->
+        <section class="py-8">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold font-orbitron mb-2">4-Day <span class="text-primary">Weekly Routine</span></h2>
+                <p class="text-gray-400">12 exercises per day for maximum muscle growth</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Day 1: Chest & Triceps -->
+                <div class="bg-card rounded-2xl p-6 border border-gray-800">
+                    <div class="text-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-red-500 flex items-center justify-center mx-auto mb-3">
+                            <span class="font-bold text-white">1</span>
+                        </div>
+                        <h3 class="text-2xl font-bold font-orbitron">Day 1</h3>
+                        <p class="text-primary font-semibold text-lg">Chest & Triceps</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Chest Exercises -->
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-red-400 mb-3">Chest (6 exercises)</h4>
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Bench Press</h4>
+                                    <p class="text-sm text-gray-400">4 sets × 8-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Incline Dumbbell Press</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 10-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Cable Flyes</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Push Ups</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 15-20 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Dumbbell Press</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 10-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Chest Dips</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 10-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Triceps Exercises -->
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-orange-400 mb-3">Triceps (6 exercises)</h4>
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Tricep Pushdowns</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Overhead Extensions</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 10-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Skull Crushers</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 10-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Dips</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 10-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Close Grip Press</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 8-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Kickbacks</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2: Biceps & Back -->
+                <div class="bg-card rounded-2xl p-6 border border-gray-800">
+                    <div class="text-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center mx-auto mb-3">
+                            <span class="font-bold text-white">2</span>
+                        </div>
+                        <h3 class="text-2xl font-bold font-orbitron">Day 2</h3>
+                        <p class="text-primary font-semibold text-lg">Biceps & Back</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Back Exercises -->
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-green-400 mb-3">Back (6 exercises)</h4>
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Pull Ups</h4>
+                                    <p class="text-sm text-gray-400">4 sets × 8-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Bent Over Rows</h4>
+                                    <p class="text-sm text-gray-400">4 sets × 8-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Lat Pulldowns</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 10-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">T-Bar Rows</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 8-10 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Seated Rows</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 10-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Deadlifts</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 6-8 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Biceps Exercises -->
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-purple-400 mb-3">Biceps (6 exercises)</h4>
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Bicep Curls</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 10-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Hammer Curls</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 10-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Preacher Curls</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 8-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Concentration Curls</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Cable Curls</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Barbell Curls</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 8-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 3: Shoulders & Legs -->
+                <div class="bg-card rounded-2xl p-6 border border-gray-800">
+                    <div class="text-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center mx-auto mb-3">
+                            <span class="font-bold text-white">3</span>
+                        </div>
+                        <h3 class="text-2xl font-bold font-orbitron">Day 3</h3>
+                        <p class="text-primary font-semibold text-lg">Shoulders & Legs</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Shoulders Exercises -->
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-yellow-400 mb-3">Shoulders (6 exercises)</h4>
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Shoulder Press</h4>
+                                    <p class="text-sm text-gray-400">4 sets × 8-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Lateral Raises</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Front Raises</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Upright Rows</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 10-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Face Pulls</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 15-20 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Shrugs</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Legs Exercises -->
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-blue-400 mb-3">Legs (6 exercises)</h4>
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Squats</h4>
+                                    <p class="text-sm text-gray-400">4 sets × 8-12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Lunges</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Leg Press</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 10-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Leg Curls</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Calf Raises</h4>
+                                    <p class="text-sm text-gray-400">4 sets × 15-20 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Leg Extensions</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12-15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 4: Abs & Core -->
+                <div class="bg-card rounded-2xl p-6 border border-gray-800">
+                    <div class="text-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center mx-auto mb-3">
+                            <span class="font-bold text-white">4</span>
+                        </div>
+                        <h3 class="text-2xl font-bold font-orbitron">Day 4</h3>
+                        <p class="text-primary font-semibold text-lg">Abs & Core</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Abs Exercises -->
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-teal-400 mb-3">Abs (6 exercises)</h4>
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Crunches</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 20 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Leg Raises</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Plank</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 60 seconds</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Russian Twists</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 20 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Mountain Climbers</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 30 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Bicycle Crunches</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 20 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Core Exercises -->
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-indigo-400 mb-3">Core (6 exercises)</h4>
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Hanging Leg Raises</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Cable Crunches</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Side Plank</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 45s each side</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Wood Choppers</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Reverse Crunches</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 15 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="exercise-item p-3 bg-gray-800 rounded-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">V-Ups</h4>
+                                    <p class="text-sm text-gray-400">3 sets × 12 reps</p>
+                                </div>
+                                <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                                    <i class="fas fa-check text-transparent text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekly Progress -->
+            <div class="mt-8 bg-card rounded-2xl p-6 border border-gray-800">
+                <h3 class="text-2xl font-bold font-orbitron mb-6 text-center">Weekly Progress</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center p-4 bg-gray-800 rounded-xl">
+                        <div class="text-3xl font-bold text-primary mb-2" id="day1-progress">0%</div>
+                        <div class="text-gray-400">Day 1 Completed</div>
+                        <div class="text-sm text-gray-500" id="day1-count">0/12 exercises</div>
+                    </div>
+                    <div class="text-center p-4 bg-gray-800 rounded-xl">
+                        <div class="text-3xl font-bold text-primary mb-2" id="day2-progress">0%</div>
+                        <div class="text-gray-400">Day 2 Completed</div>
+                        <div class="text-sm text-gray-500" id="day2-count">0/12 exercises</div>
+                    </div>
+                    <div class="text-center p-4 bg-gray-800 rounded-xl">
+                        <div class="text-3xl font-bold text-primary mb-2" id="day3-progress">0%</div>
+                        <div class="text-gray-400">Day 3 Completed</div>
+                        <div class="text-sm text-gray-500" id="day3-count">0/12 exercises</div>
+                    </div>
+                    <div class="text-center p-4 bg-gray-800 rounded-xl">
+                        <div class="text-3xl font-bold text-primary mb-2" id="day4-progress">0%</div>
+                        <div class="text-gray-400">Day 4 Completed</div>
+                        <div class="text-sm text-gray-500" id="day4-count">0/12 exercises</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Muscle Groups Section -->
+        <section class="py-8 mt-12">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold font-orbitron mb-2">Exercise <span class="text-primary">Library</span></h2>
+                <p class="text-gray-400">Browse exercises by muscle group</p>
+            </div>
+
+            <!-- Muscle Groups -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <button class="muscle-group active py-4 rounded-xl font-semibold transition bg-primary text-dark" data-group="chest">
+                    <i class="fas fa-heart mr-2"></i>Chest
+                </button>
+                <button class="muscle-group py-4 rounded-xl font-semibold transition bg-gray-800 hover:bg-gray-700" data-group="back">
+                    <i class="fas fa-vest mr-2"></i>Back
+                </button>
+                <button class="muscle-group py-4 rounded-xl font-semibold transition bg-gray-800 hover:bg-gray-700" data-group="legs">
+                    <i class="fas fa-walking mr-2"></i>Legs
+                </button>
+                <button class="muscle-group py-4 rounded-xl font-semibold transition bg-gray-800 hover:bg-gray-700" data-group="shoulders">
+                    <i class="fas fa-user mr-2"></i>Shoulders
+                </button>
+                <button class="muscle-group py-4 rounded-xl font-semibold transition bg-gray-800 hover:bg-gray-700" data-group="biceps">
+                    <i class="fas fa-hand-rock mr-2"></i>Biceps
+                </button>
+                <button class="muscle-group py-4 rounded-xl font-semibold transition bg-gray-800 hover:bg-gray-700" data-group="triceps">
+                    <i class="fas fa-hand-paper mr-2"></i>Triceps
+                </button>
+                <button class="muscle-group py-4 rounded-xl font-semibold transition bg-gray-800 hover:bg-gray-700" data-group="abs">
+                    <i class="fas fa-square mr-2"></i>Abs
+                </button>
+            </div>
+
+            <!-- Exercise Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="exercise-grid">
+                <!-- Chest Exercises (6) -->
+                <div class="exercise-card muscle-group-chest bg-card rounded-xl p-4 border border-gray-800">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Bench Press</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 8-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-chest bg-card rounded-xl p-4 border border-gray-800">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Incline Press</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 10-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-chest bg-card rounded-xl p-4 border border-gray-800">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Cable Flyes</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 12-15 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-chest bg-card rounded-xl p-4 border border-gray-800">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Push Ups</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 15-20 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-chest bg-card rounded-xl p-4 border border-gray-800">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Dumbbell Press</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 10-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-chest bg-card rounded-xl p-4 border border-gray-800">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Chest Dips</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 10-15 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <!-- Back Exercises (6) -->
+                <div class="exercise-card muscle-group-back bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Pull Ups</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 8-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-back bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Bent Over Rows</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 8-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-back bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Lat Pulldowns</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 10-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-back bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">T-Bar Rows</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 8-10 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-back bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Seated Rows</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 10-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-back bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Deadlifts</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 6-8 reps</span>
+                        <span>90s rest</span>
+                    </div>
+                </div>
+
+                <!-- Legs Exercises (6) -->
+                <div class="exercise-card muscle-group-legs bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Squats</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>4 sets × 8-12 reps</span>
+                        <span>90s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-legs bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Lunges</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 12-15 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-legs bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Leg Press</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 10-15 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-legs bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Leg Curls</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 12-15 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-legs bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Calf Raises</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>4 sets × 15-20 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-legs bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Leg Extensions</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 12-15 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <!-- Shoulders Exercises (6) -->
+                <div class="exercise-card muscle-group-shoulders bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Shoulder Press</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 8-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-shoulders bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Lateral Raises</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 12-15 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-shoulders bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Front Raises</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 12-15 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-shoulders bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Upright Rows</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 10-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-shoulders bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Face Pulls</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 15-20 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-shoulders bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Shrugs</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 12-15 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <!-- Biceps Exercises (6) -->
+                <div class="exercise-card muscle-group-biceps bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Bicep Curls</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 10-12 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-biceps bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Hammer Curls</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 10-12 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-biceps bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Preacher Curls</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 8-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-biceps bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Concentration Curls</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 12-15 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-biceps bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Cable Curls</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 12-15 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-biceps bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Barbell Curls</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 8-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <!-- Triceps Exercises (6) -->
+                <div class="exercise-card muscle-group-triceps bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Tricep Pushdowns</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 12-15 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-triceps bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Overhead Extensions</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 10-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-triceps bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Skull Crushers</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 10-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-triceps bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Dips</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 10-15 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-triceps bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Close Grip Press</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 8-12 reps</span>
+                        <span>60s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-triceps bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Kickbacks</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 12-15 reps</span>
+                        <span>45s rest</span>
+                    </div>
+                </div>
+
+                <!-- Abs Exercises (6) -->
+                <div class="exercise-card muscle-group-abs bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Crunches</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 20 reps</span>
+                        <span>30s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-abs bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Leg Raises</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 15 reps</span>
+                        <span>30s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-abs bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Plank</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 60s</span>
+                        <span>30s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-abs bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Russian Twists</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 20 reps</span>
+                        <span>30s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-abs bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Mountain Climbers</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 30 reps</span>
+                        <span>30s rest</span>
+                    </div>
+                </div>
+
+                <div class="exercise-card muscle-group-abs bg-card rounded-xl p-4 border border-gray-800 hidden">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Bicycle Crunches</h3>
+                        <button class="exercise-toggle w-6 h-6 rounded-full border border-gray-600 flex items-center justify-center">
+                            <i class="fas fa-check text-transparent text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>3 sets × 20 reps</span>
+                        <span>30s rest</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Muscle group filtering
+        document.querySelectorAll(".muscle-group").forEach((button) => {
+            button.addEventListener("click", function () {
+                // Update active state
+                document.querySelectorAll(".muscle-group").forEach((btn) => {
+                    btn.classList.remove("active");
+                    btn.classList.remove("bg-primary", "text-dark");
+                    btn.classList.add("bg-gray-800", "hover:bg-gray-700");
+                });
+                this.classList.add("active", "bg-primary", "text-dark");
+                this.classList.remove("bg-gray-800", "hover:bg-gray-700");
+
+                const group = this.getAttribute("data-group");
+
+                // Show/hide exercises based on selection
+                document.querySelectorAll(".exercise-card").forEach((card) => {
+                    if (card.classList.contains(`muscle-group-${group}`)) {
+                        card.classList.remove("hidden");
+                    } else {
+                        card.classList.add("hidden");
+                    }
+                });
+            });
+        });
+
+        // Exercise completion toggle for both weekly routine and exercise library
+        document.querySelectorAll(".exercise-toggle").forEach((button) => {
+            button.addEventListener("click", function () {
+                const icon = this.querySelector("i");
+                if (icon.classList.contains("text-transparent")) {
+                    icon.classList.remove("text-transparent");
+                    icon.classList.add("text-green-500");
+                    this.classList.remove("border-gray-600");
+                    this.classList.add("border-green-500", "bg-green-500", "bg-opacity-10");
+                } else {
+                    icon.classList.add("text-transparent");
+                    icon.classList.remove("text-green-500");
+                    this.classList.add("border-gray-600");
+                    this.classList.remove("border-green-500", "bg-green-500", "bg-opacity-10");
+                }
+                
+                // Update weekly progress
+                updateWeeklyProgress();
+            });
+        });
+
+        function updateWeeklyProgress() {
+            // Calculate progress for each day
+            const days = [1, 2, 3, 4];
+            
+            days.forEach(day => {
+                const dayExercises = document.querySelectorAll(`.bg-card:nth-child(${day}) .exercise-toggle`);
+                const completedExercises = Array.from(dayExercises).filter(btn => 
+                    btn.querySelector("i").classList.contains("text-green-500")
+                ).length;
+                
+                const progress = Math.round((completedExercises / 12) * 100);
+                
+                // Update progress display
+                const progressElement = document.getElementById(`day${day}-progress`);
+                const countElement = document.getElementById(`day${day}-count`);
+                
+                if (progressElement && countElement) {
+                    progressElement.textContent = `${progress}%`;
+                    countElement.textContent = `${completedExercises}/12 exercises`;
+                }
+            });
+        }
+
+        // Initialize with chest exercises visible
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.exercise-card').forEach(card => {
+                if (card.classList.contains('muscle-group-chest')) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
